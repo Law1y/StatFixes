@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Server mod for Puck B1494: small corrections to what the game counts as a stat.
+       Build: dotnet build -c Release -p:PuckDir=<B1494 server or game folder> -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>StatFixes</AssemblyName>
+    <RootNamespace>StatFixes</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PuckDir Condition="'$(PuckDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Puck</PuckDir>
+    <PuckManaged Condition="'$(PuckManaged)' == ''">$(PuckDir)\Puck_Data\Managed</PuckManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameLibs Include="$(PuckManaged)\*.dll"
+              Exclude="$(PuckManaged)\System*.dll;$(PuckManaged)\mscorlib.dll;$(PuckManaged)\netstandard.dll;$(PuckManaged)\Mono.*.dll;$(PuckManaged)\Microsoft.*.dll" />
+    <Reference Include="@(GameLibs)">
+      <HintPath>%(GameLibs.FullPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
